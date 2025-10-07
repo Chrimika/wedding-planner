@@ -14,6 +14,8 @@ import LoaderCustom from '../components/Loader';
 import ModalCustomSimple from '../components/ModalCustomSimple';
 import { useNavigation } from 'expo-router';
 import Bell from '../../assets/images/notification.svg';
+import { auth } from "../../FirebaseConfig";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 
 export default function OnboardingScreen() {
   const [showModal, setShowModal] = useState(false);
@@ -22,9 +24,17 @@ export default function OnboardingScreen() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [modalMessage, setModalMessage] = useState('Oups un problème est survenu');
+  
 
-  const handleLogin = () => {
-
+  const handleLogin = async () => {
+    try {
+          const user = await createUserWithEmailAndPassword(auth, email, password);
+        } catch (error: any) {
+          console.error("Erreur lors de l'inscription :", error);
+          setModalMessage(error.message || "Une erreur est survenue lors de l'inscription.");
+          setShowModal(true);
+        }
 
   }
 
@@ -115,7 +125,7 @@ export default function OnboardingScreen() {
       <ModalCustomSimple
         visible={showModal}
         onClose={() => setShowModal(false)}
-        text="Erreur mot de passe incorrect"
+        text={modalMessage}
         image={require('../../assets/images/danger.png')}
         onConfirm={handleConfirm}
       />

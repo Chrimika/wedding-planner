@@ -18,7 +18,7 @@ const ModalCustomSimple: React.FC<ModalCustomSimpleProps> = ({ visible, onClose,
           {text && <Text style={styles.text}>{text}</Text>}
           <View style={styles.buttons}>
             <TouchableOpacity onPress={onClose} style={styles.button}>
-              <Text>Compris</Text>
+              <Text style={{color:'#fff'}}>Compris</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 10,
-    backgroundColor: '#ddd',
-    borderRadius: 6,
+    backgroundColor: '#ee336a',
+    color:'#fff'
   },
 });
 

@@ -1,18 +1,21 @@
-import React from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from 'expo-font';
+import { onAuthStateChanged } from 'firebase/auth';
+import React, { useEffect, useState } from 'react';
+import { StatusBar, StyleSheet } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { auth } from '../FirebaseConfig';
 
-// Tes écrans
+import LoaderCustom from './components/Loader'; // <-- ton loader
 import ExploreScreen from './screens/Explore';
 import HomeScreen from './screens/Home';
 import MessageScreen from './screens/Message';
+import OnboardingScreen from './screens/OnboardingScreen';
 import Profile from './screens/Profile';
 import SignInOne from './SignInOne';
-import OnboardingScreen from './screens/OnboardingScreen';
+import SignInTwo from './SignInTwo';
 
 
 const Tab = createBottomTabNavigator();
@@ -23,13 +26,11 @@ function BottomTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
-
+          let iconName: any;
           if (route.name === 'Home') iconName = focused ? 'home' : 'home-outline';
           else if (route.name === 'Message') iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
           else if (route.name === 'Explore') iconName = focused ? 'search' : 'search-outline';
           else if (route.name === 'Profile') iconName = focused ? 'person-circle' : 'person-circle-outline';
-
           return <Ionicons name={iconName} size={size} color={color} />;
         },
         tabBarActiveTintColor: '#ee336a',
@@ -49,8 +50,8 @@ function BottomTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Message" component={MessageScreen} />
       <Tab.Screen name="Explore" component={ExploreScreen} />
+      <Tab.Screen name="Message" component={MessageScreen} />
       <Tab.Screen name="Profile" component={Profile} />
     </Tab.Navigator>
   );
@@ -61,15 +62,30 @@ export default function App() {
     'Montserrat': require('../assets/fonts/Montserrat-VariableFont.ttf'),
   });
 
-  if (!fontsLoaded) return null;
+  const [user, setUser] = useState<any>(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  // Vérification de l'état de connexion
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setCheckingAuth(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  if (!fontsLoaded || checkingAuth) {
+    return <LoaderCustom visible={true} />; // <-- ton loader custom
+  }
 
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" backgroundColor="#ee336a" />
       <SafeAreaView style={{ flex: 1 }}>
-        <Stack.Navigator initialRouteName="SignIn" screenOptions={{ headerShown: false }}>
+        <Stack.Navigator initialRouteName={user ? "Main" : "Onboarding"} screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-          <Stack.Screen name="SignIn" component={SignInOne} />
+          <Stack.Screen name="SignInOne" component={SignInOne} />
+          <Stack.Screen name="SignInTwo" component={SignInTwo} />
           <Stack.Screen name="Main" component={BottomTabs} />
         </Stack.Navigator>
       </SafeAreaView>
@@ -77,9 +93,4 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
-  loading: {
-    flex: 1,
-    backgroundColor: '#F8F9FA',
-  },
-});
+const styles = StyleSheet.create({});

@@ -17,7 +17,7 @@ const InputTextCustom: React.FC<InputTextCustomProps> = ({
   width = '100%',
   height = 50,
   backgroundColor = '#f2f2f2',
-  textColor = '#000',
+  textColor = '#fff',
   secure = false,
   style,
   ...rest
@@ -36,14 +36,17 @@ const InputTextCustom: React.FC<InputTextCustomProps> = ({
             backgroundColor,
             color: textColor,
             borderColor: isFocused ? '#ee336a' : '#ccc',
+            includeFontPadding: false,
           },
           style,
         ]}
         placeholder={placeholder}
-        placeholderTextColor="black"
+        placeholderTextColor="white"
         secureTextEntry={secure}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
+        
+        
         {...rest}
       />
     </View>
@@ -64,7 +67,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: 12,
     fontSize: 14,
-    opacity:0.23
+    backgroundColor: 'rgba(255, 255, 255, 0.23)', 
+    color:'white'
   },
 });
 

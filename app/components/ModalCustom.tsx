@@ -7,9 +7,12 @@ interface ModalCustomProps {
   text?: string;
   image?: ImageSourcePropType;
   onConfirm?: () => void;
+  confirmText?: string;
+  cancelText?: string;
+  showCancelButton?: boolean;
 }
 
-const ModalCustom: React.FC<ModalCustomProps> = ({ visible, onClose, text, image, onConfirm }) => {
+const ModalCustom: React.FC<ModalCustomProps> = ({ visible, onClose, text, image, onConfirm, confirmText, cancelText, showCancelButton }) => {
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
       <View style={styles.overlay}>
@@ -18,11 +21,11 @@ const ModalCustom: React.FC<ModalCustomProps> = ({ visible, onClose, text, image
           {text && <Text style={styles.text}>{text}</Text>}
           <View style={styles.buttons}>
             <TouchableOpacity onPress={onClose} style={styles.button}>
-              <Text>Fermer</Text>
+              <Text>{cancelText ? cancelText : 'Fermer'}</Text>
             </TouchableOpacity>
             {onConfirm && (
               <TouchableOpacity onPress={onConfirm} style={styles.button}>
-                <Text>Confirmer</Text>
+                <Text>{confirmText ? confirmText : 'Confirmer'}</Text>
               </TouchableOpacity>
             )}
           </View>

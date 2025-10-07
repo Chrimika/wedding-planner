@@ -30,7 +30,7 @@ const LoaderCustom: React.FC<LoaderCustomProps> = ({ visible}) => {
 const styles = StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFillObject, // <-- couvre tout l'écran
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 9999,

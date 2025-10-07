@@ -1,13 +1,14 @@
 import { Image } from 'expo-image';
 import { useNavigation } from 'expo-router';
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import React, { useState } from 'react';
 import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { auth } from "../FirebaseConfig";
 import Button from './components/Button';
 import InputTextCustom from './components/InputTextCustom';
-import { auth } from "../FirebaseConfig";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import ModalCustomSimple from './components/ModalCustomSimple';
 import LoaderCustom from './components/Loader';
+import ModalCustomSimple from './components/ModalCustomSimple';
+import { saveItem } from './data/AssyncOpperations';
 
 export default function SignInOne() {
   const [email, setEmail] = useState('');
@@ -61,7 +62,8 @@ export default function SignInOne() {
     try {
       const user = await createUserWithEmailAndPassword(auth, email, password);
       setLoader(false);
-      if (user) navigation.navigate('Main');
+      await saveItem("email", email);
+      if (user) navigation.replace('SignInTwo');
     } catch (error: any) {
       setLoader(false);
       const friendly = getFriendlyErrorMessage(error.code);
@@ -69,10 +71,12 @@ export default function SignInOne() {
     }
   };
 
+  
+
   return (
     <ImageBackground
       source={require('../assets/images/onboarding-bg-2.png')}
-      style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 18 }}
+      style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 38 }}
     >
       <Image style={styles.image} source={require("../assets/images/policy.png")} />
 
@@ -81,7 +85,7 @@ export default function SignInOne() {
           title="Email"
           placeholder="Ton email"
           width="100%"
-          backgroundColor="#fff"
+          backgroundColor='rgba(255, 255, 255, 0.23)'
           height={65}
           value={email}
           onChangeText={setEmail}
@@ -92,6 +96,7 @@ export default function SignInOne() {
           title="Mot de passe"
           placeholder="••••••"
           width="100%"
+          backgroundColor='rgba(255, 255, 255, 0.23)'
           secure
           height={65}
           value={password}
@@ -102,6 +107,7 @@ export default function SignInOne() {
           title="Confirmer Mot de passe"
           placeholder="••••••"
           width="100%"
+          backgroundColor='rgba(255, 255, 255, 0.23)'
           secure
           height={65}
           value={confirmPassword}
@@ -145,10 +151,31 @@ export default function SignInOne() {
 }
 
 const styles = StyleSheet.create({
-  image: { width: 130, height: 130 },
-  inputs: { flex: 1, width: '80%', alignItems: 'center' },
-  bas: { width: '80%' },
-  infoText: { color: 'white', marginTop: 16, textAlign: 'center' },
-  footerText: { fontSize: 12, color: 'white', textAlign: 'center' },
-  underlineText: { textDecorationLine: 'underline', color: '#fcc64d' },
+  image: {
+    width: 130,
+    height: 130
+  },
+  inputs: 
+  { flex: 1,
+    width: '80%',
+    alignItems: 'center' 
+  },
+  bas: {
+    width: '80%' 
+  },
+  infoText: { 
+    color: 'white', 
+    marginTop: 24, 
+    textAlign: 'center',
+  },
+  footerText: { 
+    fontSize: 12, 
+    color: 'white', 
+    textAlign: 'center',
+    marginTop: 8,
+  },
+  underlineText: { 
+    textDecorationLine: 'underline', 
+    color: '#fcc64d' 
+  },
 });

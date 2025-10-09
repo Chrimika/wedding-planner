@@ -4,9 +4,10 @@ import { Modal, StyleSheet, Text, View } from 'react-native';
 
 interface LoaderCustomProps {
   visible: boolean;
+  text?: string;
 }
 
-const LoaderCustom: React.FC<LoaderCustomProps> = ({ visible}) => {
+const LoaderCustom: React.FC<LoaderCustomProps> = ({ visible, text }) => {
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
       <View style={styles.overlay}>
@@ -20,7 +21,7 @@ const LoaderCustom: React.FC<LoaderCustomProps> = ({ visible}) => {
               height: 40,
             }}
           />
-          <Text style={{ fontFamily: 'Montserrat', fontSize: 9, color: 'black' }}>Chargement...</Text>
+          <Text style={{ fontFamily: 'Montserrat', fontSize: 9, color: 'black' }}>{text || 'Chargement...'}</Text>
         </View>
       </View>
     </Modal>

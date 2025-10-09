@@ -15,6 +15,7 @@ import MessageScreen from './screens/Message';
 import OnboardingScreen from './screens/OnboardingScreen';
 import Profile from './screens/Profile';
 import SignInOne from './SignInOne';
+import SignInThree from './SignInThree';
 import SignInTwo from './SignInTwo';
 
 
@@ -50,8 +51,8 @@ function BottomTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Explore" component={ExploreScreen} />
       <Tab.Screen name="Message" component={MessageScreen} />
+      <Tab.Screen name="Explore" component={ExploreScreen} />
       <Tab.Screen name="Profile" component={Profile} />
     </Tab.Navigator>
   );
@@ -59,7 +60,9 @@ function BottomTabs() {
 
 export default function App() {
   const [fontsLoaded] = useFonts({
-    'Montserrat': require('../assets/fonts/Montserrat-VariableFont.ttf'),
+    'Montserrat': require('../assets/fonts/Montserrat-Regular.ttf'),
+    'Montserrat-Bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+    'Montserrat-SemiBold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
   });
 
   const [user, setUser] = useState<any>(null);
@@ -86,6 +89,7 @@ export default function App() {
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
           <Stack.Screen name="SignInOne" component={SignInOne} />
           <Stack.Screen name="SignInTwo" component={SignInTwo} />
+          <Stack.Screen name="SignInThree" component={SignInThree} />
           <Stack.Screen name="Main" component={BottomTabs} />
         </Stack.Navigator>
       </SafeAreaView>

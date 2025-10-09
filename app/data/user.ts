@@ -15,8 +15,12 @@ export default class User {
   reason: string;
   birthDate: Date;
   gender: string;
-  photo: string;
   idUser?: string;
+  email?: string;
+  city?: string;
+  country?: string;
+  location?: { latitude: number; longitude: number };
+  
 
   // 🔹 Informations supplémentaires
   height?: number;
@@ -40,14 +44,23 @@ export default class User {
     reason: string,
     birthDate: Date,
     gender: string,
-    photo: string
+    idUser?: string,
+    email?: string,
+    city?: string,
+    country?: string,
+    location?: { latitude: number; longitude: number }
+    
   ) {
     this.phone = phone;
     this.userName = userName;
     this.reason = reason;
     this.birthDate = birthDate;
     this.gender = gender;
-    this.photo = photo;
+    this.idUser = idUser;
+    this.email = email;
+    this.city = city;
+    this.country = country;
+    this.location = location
   }
 
   // 🔹 Calcul automatique de l'âge
@@ -73,8 +86,11 @@ export default class User {
         reason: this.reason,
         birthDate: this.birthDate,
         gender: this.gender,
-        photo: this.photo,
         createdAt: serverTimestamp(),
+        email: this.email || null,
+        city: this.city || null,
+        country: this.country || null,
+        location: this.location || null
       });
 
       this.idUser = docRef.id;

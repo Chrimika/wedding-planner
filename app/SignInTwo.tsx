@@ -1,7 +1,9 @@
-import { Image } from 'expo-image';
 import { useNavigation } from 'expo-router';
 import React, { useState } from 'react';
-import { ImageBackground, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import PhoneInput from 'react-native-phone-number-input';
+import uuid from 'react-native-uuid';
+import { auth } from '../FirebaseConfig';
 import Button from './components/Button';
 import InputTextCustom from './components/InputTextCustom';
 import LoaderCustom from './components/Loader';
@@ -37,6 +39,10 @@ export default function SignInTwo() {
     return true;
   };
 
+  const generateUUID = () => {
+    return uuid.v4();
+  };
+
   const handleContinue = async () => {
     if (!validateFields()) return;
 
@@ -46,15 +52,20 @@ export default function SignInTwo() {
       await saveItem("whatsapp", whatsapp);
       await saveItem("reason", reason);
       await saveItem("gender", gender);
+      await saveItem("userId", generateUUID());
+      await saveItem("email", auth.currentUser?.email || '');
+      await saveItem("profileCompleted", "false");
 
       setLoader(false);
-      navigation.replace("Main"); // prochaine étape
+      navigation.replace("SignInThree"); // prochaine étape
     } catch (error) {
       setLoader(false);
       showError("Une erreur est survenue lors de la sauvegarde. Réessaie.");
       console.error("Erreur AsyncStorage :", error);
     }
   };
+
+
 
   return (
     <ImageBackground
@@ -72,7 +83,7 @@ export default function SignInTwo() {
           onChangeText={setPrenom}
         />
 
-        <InputTextCustom
+        {/* <InputTextCustom
           title="Numéro WhatsApp"
           placeholder="+237..."
           width="100%"
@@ -81,6 +92,23 @@ export default function SignInTwo() {
           keyboardType="phone-pad"
           value={whatsapp}
           onChangeText={setWhatsapp}
+        /> */}
+
+        <PhoneInput
+          defaultCode="CM"
+          value={whatsapp}
+          onChangeFormattedText={setWhatsapp}
+          countryPickerProps={{ withAlphaFilter: true }}
+          layout="first"
+          withShadow
+          autoFocus
+          containerStyle={{
+            width: '100%',
+            height: 65,
+            backgroundColor: 'rgba(255, 255, 255, 0.23)',
+            marginTop: 10,
+          }}
+          textContainerStyle={{ backgroundColor: 'transparent', paddingVertical: 0 }}
         />
 
         <InputTextCustom

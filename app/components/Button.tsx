@@ -18,9 +18,9 @@ interface ButtonProps {
 const Button: React.FC<ButtonProps> = ({
   title,
   width = "100%",
-  backgroundColor = "#007AFF",
+  backgroundColor = "#ee336a",
   textColor = "#fff",
-  borderRadius = 8,
+  borderRadius = 0,
   borderColor = "transparent",
   borderWidth = 0,
   onPress,
@@ -47,7 +47,7 @@ const Button: React.FC<ButtonProps> = ({
     ]}
     >
 
-      <Text style={[{ color: textColor, fontWeight: "bold",fontSize:16 }, textStyle]}>
+      <Text style={[{ color: textColor, fontWeight: "bold",fontSize:14,fontFamily:'Montserrat-SemiBold' }, textStyle]}>
         {title}
       </Text>
     </TouchableOpacity>
